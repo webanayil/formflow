@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FormFlow Engine — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="ff-shell">
+    <header class="ff-topbar">
+      <div class="ff-brand"><span class="ff-logo">FF</span> FormFlow Engine</div>
+      <div class="ff-tag">Local-first · Encrypted · User-triggered</div>
+    </header>
+
+    <!-- Onboarding wizard -->
+    <main id="view-onboarding" class="ff-card hidden">
+      <div class="ff-steps">
+        <span class="ff-step active" data-step="1">1 · Master password</span>
+        <span class="ff-step" data-step="2">2 · First profile</span>
+      </div>
+
+      <section id="ob-step-1" class="ob-step">
+        <h2>Set your master password</h2>
+        <p class="ff-muted">This password derives the AES-256 key used to encrypt your data locally. It is never stored or transmitted. If you lose it, your data cannot be recovered.</p>
+        <label class="ff-label">Master password</label>
+        <input id="ob-pw" type="password" class="ff-input" autocomplete="new-password" />
+        <label class="ff-label">Confirm password</label>
+        <input id="ob-pw2" type="password" class="ff-input" autocomplete="new-password" />
+        <p id="ob-pw-error" class="ff-error hidden"></p>
+        <div class="ff-actions">
+          <button id="ob-next" class="ff-btn ff-btn-primary">Continue</button>
+        </div>
+      </section>
+
+      <section id="ob-step-2" class="ob-step hidden">
+        <h2>Create your first profile</h2>
+        <p class="ff-muted">Fill in the data you want FormFlow to autofill. All fields are optional.</p>
+        <div id="ob-form"></div>
+        <p id="ob-form-error" class="ff-error hidden"></p>
+        <div class="ff-actions">
+          <button id="ob-back" class="ff-btn ff-btn-ghost">Back</button>
+          <button id="ob-finish" class="ff-btn ff-btn-primary">Finish setup</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Unlock -->
+    <main id="view-unlock" class="ff-card hidden">
+      <h2>Unlock</h2>
+      <label class="ff-label">Master password</label>
+      <input id="mgr-pw" type="password" class="ff-input" autocomplete="off" />
+      <p id="mgr-pw-error" class="ff-error hidden">Incorrect password.</p>
+      <div class="ff-actions">
+        <button id="mgr-unlock" class="ff-btn ff-btn-primary">Unlock</button>
+      </div>
+    </main>
+
+    <!-- Profile manager -->
+    <main id="view-manager" class="ff-card hidden">
+      <div class="ff-manager">
+        <aside class="ff-sidebar">
+          <div class="ff-sidebar-head">
+            <span>Profiles</span>
+            <button id="mgr-add" class="ff-btn ff-btn-ghost ff-btn-sm">+ New</button>
+          </div>
+          <ul id="mgr-list" class="ff-list"></ul>
+        </aside>
+        <section class="ff-editor">
+          <label class="ff-label">Profile name</label>
+          <input id="ed-name" type="text" class="ff-input" placeholder="e.g. Personal" />
+          <div id="ed-form"></div>
+
+          <div class="ff-custom">
+            <div class="ff-custom-head">
+              <span>Custom fields (Module C)</span>
+              <button id="ed-add-custom" class="ff-btn ff-btn-ghost ff-btn-sm">+ Add field</button>
+            </div>
+            <div id="ed-custom-list"></div>
+          </div>
+
+          <div class="ff-actions ff-actions-between">
+            <button id="ed-delete" class="ff-btn ff-btn-danger">Delete profile</button>
+            <button id="ed-save" class="ff-btn ff-btn-primary">Save changes</button>
+          </div>
+          <p id="ed-status" class="ff-status hidden"></p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../utils/fields.js"></script>
+  <script src="../../utils/crypto.js"></script>
+  <script src="../../utils/storage.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

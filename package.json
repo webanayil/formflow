@@ -1,0 +1,10 @@
+{
+  "name": "formflow-engine",
+  "version": "0.1.0",
+  "description": "Personal form autofill Chrome extension (Manifest V3) with encrypted local profiles. User-triggered only.",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/validate.js"
+  },
+  "license": "MIT"
+}
