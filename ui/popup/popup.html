@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FormFlow Engine</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="ff-header">
+    <div class="ff-logo">FF</div>
+    <div>
+      <div class="ff-title">FormFlow Engine</div>
+      <div class="ff-sub">Personal autofill</div>
+    </div>
+  </header>
+
+  <!-- Setup required -->
+  <section id="view-setup" class="ff-view hidden">
+    <p class="ff-muted">Finish setup to start using FormFlow.</p>
+    <button id="btn-open-onboarding" class="ff-btn ff-btn-primary">Open setup wizard</button>
+  </section>
+
+  <!-- Unlock -->
+  <section id="view-unlock" class="ff-view hidden">
+    <label class="ff-label" for="unlock-pw">Master password</label>
+    <input id="unlock-pw" type="password" class="ff-input" autocomplete="off" placeholder="Enter master password" />
+    <label class="ff-check">
+      <input id="unlock-remember" type="checkbox" /> Keep unlocked this browser session
+    </label>
+    <button id="btn-unlock" class="ff-btn ff-btn-primary">Unlock</button>
+    <p id="unlock-error" class="ff-error hidden">Incorrect password.</p>
+  </section>
+
+  <!-- Main -->
+  <section id="view-main" class="ff-view hidden">
+    <label class="ff-label" for="profile-select">Active profile</label>
+    <select id="profile-select" class="ff-input"></select>
+
+    <button id="btn-fill" class="ff-btn ff-btn-primary">Autofill this page</button>
+    <button id="btn-map" class="ff-btn ff-btn-ghost">Map fields on this page</button>
+
+    <div class="ff-divider"></div>
+    <button id="btn-dashboard" class="ff-btn ff-btn-ghost">Manage profiles</button>
+    <button id="btn-lock" class="ff-btn ff-btn-ghost">Lock</button>
+
+    <p id="status" class="ff-status hidden"></p>
+  </section>
+
+  <script src="../../utils/fields.js"></script>
+  <script src="../../utils/crypto.js"></script>
+  <script src="../../utils/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
